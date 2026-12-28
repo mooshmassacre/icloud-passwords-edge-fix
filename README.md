@@ -36,6 +36,14 @@ It does not need administrator rights, and you do not need to sign out of iCloud
 
 **To undo it**, download and double-click [**undo_fix.bat**](https://github.com/mooshmassacre/icloud-passwords-edge-fix/releases/latest/download/undo_fix.bat), then restart Edge.
 
+## Connected, but no passwords are suggested?
+
+If the extension says **Your passwords are synced with iCloud Keychain**, it is connected. It shows that message on any page without a sign-in form, such as a YouTube video.
+
+1. Open the website's sign-in page. If it was already open, press **F5** to reload it.
+2. Click the user name or email field, or click the iCloud Passwords icon. Your saved accounts for that website should appear.
+3. If they do not, right-click the extension icon, open its options and check that **In-Page AutoFill** is on.
+
 ## What goes wrong
 
 The extension gets your passwords through a small Apple program, `iCloudPasswordsExtensionHelper.exe`. iCloud for Windows is a Microsoft Store app, so it keeps its settings in a private area that only programs running *inside* its package can see.
@@ -47,7 +55,7 @@ On the affected computer, Edge started the helper by its full path in `C:\Progra
 | Full path, as Edge does | None |
 | Apple's own shortcut (app execution alias) | `AppleInc.iCloud_...` |
 
-The likely explanation is that, from outside the package, the helper cannot see that Passwords is on, so it tells Edge that it is off. After switching to the shortcut, the extension asked for the 6-digit code again.
+The likely explanation is that, from outside the package, the helper cannot see that Passwords is on, so it tells Edge that it is off. After switching to the shortcut, the extension asked for the 6-digit code again, and AutoFill worked on websites.
 
 It is not known why Windows starts the helper without its package identity on some computers.
 
